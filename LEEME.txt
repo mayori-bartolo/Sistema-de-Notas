@@ -1,0 +1,7 @@
+SAM - Sistema de Gestión y Consulta de Notas Académicas (PHP + MySQL)
+1. Copia la carpeta "sam" a htdocs (XAMPP) o www (Laragon).
+2. En phpMyAdmin importa sql/sam.sql (crea la base "sam").
+3. Si tu MySQL tiene clave, cámbiala en includes/boot.php.
+4. Abre http://localhost/sam/
+Usuarios (clave 123456): admin (Administrador), cmendoza (Docente), atorres (Estudiante).
+Importar notas: CSV (plantilla en assets/plantilla_notas.csv). Reportes: PDF = imprimir/guardar como PDF; Excel = .xls.

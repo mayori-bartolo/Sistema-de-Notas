@@ -1,0 +1,1 @@
+<?php $U=$U??need();?><h2 class="t">👤 Perfil</h2><div class="card"><div class="av" style="width:80px;height:80px;font-size:44px">👩‍🎓</div><h3><?=h($U['nombre'])?></h3><p>Usuario: <?=h($U['usuario'])?><br>Rol: Estudiante</p></div>

@@ -1,0 +1,6 @@
+<?php $U=$U??need();$d=$U['did'];$cs=q("select c.id,c.nombre,(select count(distinct estudiante_id) from matriculas where curso_id=c.id) n from cursos c where docente_id=? order by c.id",[$d])->fetchAll();
+$ne=q("select count(distinct estudiante_id) from matriculas m join cursos c on c.id=m.curso_id where c.docente_id=?",[$d])->fetchColumn();
+$ns=q("select count(distinct a.fecha) from asistencia a join matriculas m on m.id=a.matricula_id join cursos c on c.id=m.curso_id where c.docente_id=?",[$d])->fetchColumn();?>
+<h2 class="t">Bienvenido, <?=h($U['nombre'])?></h2><p style="margin-top:-12px;color:var(--mut)">Consulta y gestiona tus cursos asignados</p>
+<div class="grid g4"><div class="st c1"><span class="i">🎓</span><div>Cursos<b><?=count($cs)?></b></div></div><div class="st c2"><span class="i">👥</span><div>Estudiantes<b><?=$ne?></b></div></div><div class="st c3"><span class="i">📅</span><div>Sesiones<b><?=$ns?></b></div></div></div>
+<div class="card" style="margin-top:14px"><h3>Mis Cursos</h3><?php foreach($cs as $c)echo '<div class="course"><span>🎓 <b>'.h($c['nombre']).'</b></span><span>'.$c['n'].' estudiantes</span><a class="btn s" href="app.php?p=notas_reg&curso='.$c['id'].'">Gestionar</a></div>';?></div>

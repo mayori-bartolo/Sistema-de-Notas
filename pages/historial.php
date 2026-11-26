@@ -1,0 +1,2 @@
+<?php $U=$U??need();$r=q("select m.anio,m.semestre,c.nombre,round(avg(n.nota),1) p from matriculas m join cursos c on c.id=m.curso_id join notas n on n.matricula_id=m.id where m.estudiante_id=? group by m.id order by m.anio,m.semestre",[$U['eid']])->fetchAll();?>
+<h2 class="t">📜 Historial Académico</h2><div class="card tw"><table><tr><th>Periodo</th><th>Curso</th><th>Promedio</th><th>Estado</th></tr><?php foreach($r as $x)echo '<tr><td>'.$x['anio'].' - '.$x['semestre'].'</td><td>'.h($x['nombre']).'</td><td>'.$x['p'].'</td><td>'.est($x['p']).'</td></tr>';?></table></div>
